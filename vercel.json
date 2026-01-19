@@ -1,9 +1,6 @@
 {
     "version": 2,
-    "cleanUrls": true,
-    "trailingSlash": false,
-    "installCommand": "composer install --no-dev && npm install",
-    "buildCommand": "npm run build",
+    "framework": null,
     "functions": {
         "api/index.php": {
             "runtime": "vercel-php@0.7.3"
@@ -30,6 +27,9 @@
         "APP_URL": "https://what-s-your-local-time.vercel.app",
         "VIEW_COMPILED_PATH": "/tmp/views",
         "SESSION_DRIVER": "cookie",
-        "LOG_CHANNEL": "stderr"
+        "LOG_CHANNEL": "stderr",
+        "APP_CONFIG_CACHE": "/tmp/config.php",
+        "APP_EVENTS_CACHE": "/tmp/events.php",
+        "APP_ROUTES_CACHE": "/tmp/routes.php"
     }
 }
