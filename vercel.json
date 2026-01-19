@@ -1,13 +1,18 @@
 {
     "version": 2,
-    "outputDirectory": ".",
     "framework": null,
+    "cleanUrls": true,
+    "trailingSlash": false,
     "functions": {
         "api/index.php": {
             "runtime": "vercel-php@0.7.3"
         }
     },
     "routes": [
+        {
+            "src": "/build/(.*)",
+            "dest": "/public/build/$1"
+        },
         {
             "src": "/(css|js|images|favicon.ico|robots.txt)(.*)",
             "dest": "/public/$1$2"
@@ -20,6 +25,8 @@
     "env": {
         "APP_ENV": "production",
         "APP_DEBUG": "false",
+        "APP_KEY": "base64:L2aJ8V3cCngT261WO2mjdCC69ZXtYFDeM07bxazIcd4=",
+        "APP_URL": "https://what-s-your-local-time.vercel.app",
         "APP_CONFIG_CACHE": "/tmp/config.php",
         "APP_EVENTS_CACHE": "/tmp/events.php",
         "APP_PACKAGES_CACHE": "/tmp/packages.php",

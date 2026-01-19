@@ -54,16 +54,17 @@
                                 <div class="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-600 transition-colors">
                                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                                 </div>
-                                <input type="text" x-model="search" @focus="open = true" @click.away="open = false"
+                                <input type="text" x-model="search" @focus="open = true; if(!isMulti) search = ''" @click.away="open = false; if(!isMulti) search = selectedData.city"
                                        @keydown.enter.prevent="if(filteredTimezones.length > 0) select(filteredTimezones[0])"
                                        placeholder="Search city or country..."
                                        class="w-full pl-16 pr-6 py-6 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-[2rem] text-xl font-bold text-slate-900 dark:text-white shadow-[0_10px_30px_-10px_rgba(0,0,0,0.05)] focus:shadow-[0_20px_40px_-15px_rgba(37,99,235,0.1)] focus:border-blue-200 dark:focus:border-blue-900 transition-all outline-none">
                             </div>
 
                             <!-- Dropdown Results -->
-                            <div x-show="open && search.length > 0" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0"
+                            <div x-show="open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0"
                                  class="absolute z-50 left-0 right-0 mt-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-[2.5rem] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1)] overflow-hidden max-h-[400px] flex flex-col">
                                 <div class="overflow-y-auto py-4">
+                                    <div x-show="filteredTimezones.length === 0" class="px-8 py-4 text-slate-400 italic text-sm">No results found...</div>
                                     <template x-for="tz in filteredTimezones" :key="tz.id">
                                         <button type="button" @click="select(tz)"
                                                 class="w-full flex items-center gap-4 px-8 py-4 hover:bg-slate-50 dark:hover:bg-blue-900/30 transition-colors text-left group">
@@ -182,16 +183,17 @@
                                 <div class="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-600 transition-colors">
                                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                                 </div>
-                                <input type="text" x-model="search" @focus="open = true" @click.away="open = false"
+                                <input type="text" x-model="search" @focus="open = true; if(!isMulti) search = ''" @click.away="open = false; if(!isMulti) search = selectedData.city"
                                        @keydown.enter.prevent="if(filteredTimezones.length > 0) { select(filteredTimezones[0]); }"
                                        placeholder="Add another city or country..."
                                        class="w-full pl-16 pr-6 py-6 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-[2rem] text-xl font-bold text-slate-900 dark:text-white shadow-[0_10px_30px_-10px_rgba(0,0,0,0.05)] focus:shadow-[0_20px_40px_-15px_rgba(37,99,235,0.1)] focus:border-blue-200 dark:focus:border-blue-900 transition-all outline-none">
                             </div>
 
                             <!-- Dropdown Results -->
-                            <div x-show="open && search.length > 0" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0"
+                            <div x-show="open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0"
                                  class="absolute z-50 left-0 right-0 mt-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-[2.5rem] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1)] overflow-hidden max-h-[400px] flex flex-col">
                                 <div class="overflow-y-auto py-4">
+                                    <div x-show="filteredTimezones.length === 0" class="px-8 py-4 text-slate-400 italic text-sm">No results found...</div>
                                     <template x-for="tz in filteredTimezones" :key="tz.id">
                                         <button type="button" @click="select(tz)"
                                                 class="w-full flex items-center gap-4 px-8 py-4 hover:bg-slate-50 dark:hover:bg-blue-900/30 transition-colors text-left group">
@@ -576,12 +578,12 @@
             },
             init() {
                 // Set initial search value to the city name
-                if (this.selectedData) {
+                if (this.selectedData && !this.isMulti) {
                     this.search = this.selectedData.city;
                 }
 
                 this.$el.addEventListener('tz-updated', (e) => {
-                    if (e.detail.name === this.name) {
+                    if (e.detail.name === this.name && !this.isMulti) {
                         this.search = this.selectedData.city;
                     }
                 });
