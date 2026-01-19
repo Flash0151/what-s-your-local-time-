@@ -24,6 +24,18 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_blue.css">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <style>
         body { font-family: 'Inter', sans-serif; }
@@ -181,13 +193,17 @@
                 
                 <div class="flex items-center gap-6">
                     <nav class="hidden md:flex items-center gap-8">
-                        <a href="#" class="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">How it works</a>
+                        <a href="{{ route('how-it-works') }}" class="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">How it works</a>
                         <a href="{{ route('report.show') }}" class="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Report Problem</a>
                     </nav>
 
                     <!-- Dark Mode Toggle -->
                     <button @click="darkMode = !darkMode" 
-                            class="p-2 rounded-xl bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all border border-slate-200 dark:border-slate-800 shadow-sm">
+                            type="button"
+                            role="switch"
+                            :aria-checked="darkMode"
+                            aria-label="Toggle dark mode"
+                            class="p-2 rounded-xl bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 border border-slate-200 dark:border-slate-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-slate-950">
                         <svg x-show="!darkMode" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
                         <svg x-show="darkMode" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m3.343-5.657l-.707.707m12.728 12.728l-.707.707M6.343 17.657l-.707-.707M17.657 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                     </button>
@@ -205,7 +221,7 @@
                  x-transition:enter-start="opacity-0 -translate-y-4"
                  x-transition:enter-end="opacity-100 translate-y-0"
                  class="md:hidden absolute top-full left-0 right-0 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 p-6 space-y-4 shadow-xl">
-                <a href="#" class="block text-base font-bold text-slate-600 dark:text-slate-400 hover:text-blue-600 transition-colors">How it works</a>
+                <a href="{{ route('how-it-works') }}" @click="mobileMenuOpen = false" class="block text-base font-bold text-slate-600 dark:text-slate-400 hover:text-blue-600 transition-colors">How it works</a>
                 <a href="{{ route('report.show') }}" @click="mobileMenuOpen = false" class="block text-base font-bold text-slate-600 dark:text-slate-400 hover:text-blue-600 transition-colors">Report Problem</a>
             </div>
         </header>
@@ -218,6 +234,7 @@
             <div class="container mx-auto px-6 text-center space-y-4">
                 <div class="flex items-center justify-center gap-6">
                     <a href="{{ route('home') }}" class="text-xs font-bold text-slate-400 dark:text-slate-600 hover:text-blue-600 transition-colors uppercase tracking-widest">Home</a>
+                    <a href="{{ route('how-it-works') }}" class="text-xs font-bold text-slate-400 dark:text-slate-600 hover:text-blue-600 transition-colors uppercase tracking-widest">How it works</a>
                     <a href="{{ route('report.show') }}" class="text-xs font-bold text-slate-400 dark:text-slate-600 hover:text-blue-600 transition-colors uppercase tracking-widest">Report Problem</a>
                 </div>
                 <p class="text-slate-400 dark:text-slate-600 text-sm font-medium">

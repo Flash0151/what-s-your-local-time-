@@ -10,3 +10,7 @@ Route::get('/share/{share_id}', [ConversionController::class, 'share'])->name('s
 
 Route::get('/report-problem', [SupportController::class, 'show'])->name('report.show');
 Route::post('/report-problem', [SupportController::class, 'submit'])->name('report.submit');
+
+Route::get('/how-it-works', function () {
+    return view('how-it-works');
+})->name('how-it-works');
