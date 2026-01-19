@@ -1,10 +1,16 @@
 <?php
 
+use Illuminate\Http\Request;
+
 /**
  * Laravel Vercel Bridge
  * This file handles bootstrapping Laravel on Vercel's Serverless environment.
  */
 
-// We must require the composer autoloader and the app bootstrap manually
-// if we want to ensure everything works correctly in the serverless function context.
-require __DIR__ . '/../public/index.php';
+// Register the Composer autoloader...
+require __DIR__ . '/../vendor/autoload.php';
+
+// Bootstrap Laravel and handle the request...
+$app = require_once __DIR__ . '/../bootstrap/app.php';
+
+$app->handleRequest(Request::capture());
