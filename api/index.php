@@ -2,19 +2,17 @@
 
 use Illuminate\Http\Request;
 
-// Enable error reporting for debugging 500 errors
+// Force error display for debugging
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-/**
- * Laravel Vercel Bridge
- */
-
-// Register the Composer autoloader...
+// Ensure the application can bootstrap correctly in a serverless environment
 require __DIR__ . '/../vendor/autoload.php';
 
-// Bootstrap Laravel and handle the request...
+// Bootstrap Laravel
 $app = require_once __DIR__ . '/../bootstrap/app.php';
 
-$app->handleRequest(Request::capture());
+// Capture the request and handle it
+$request = Request::capture();
+$app->handleRequest($request);
