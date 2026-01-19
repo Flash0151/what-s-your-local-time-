@@ -1,10 +1,8 @@
 {
     "version": 2,
     "framework": null,
-    "outputDirectory": ".",
-    "buildCommand": "npm run build",
     "functions": {
-        "api/index.php": {
+        "public/index.php": {
             "runtime": "vercel-php@0.7.3"
         }
     },
@@ -19,7 +17,7 @@
         },
         {
             "src": "/(.*)",
-            "dest": "/api/index.php"
+            "dest": "/public/index.php"
         }
     ],
     "env": {
