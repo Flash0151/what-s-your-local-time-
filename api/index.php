@@ -23,4 +23,9 @@ if (!file_exists($bootstrap)) {
 }
 $app = require_once $bootstrap;
 
+// Ensure writable directories for Vercel
+if (!is_dir('/tmp/views')) {
+    mkdir('/tmp/views', 0777, true);
+}
+
 $app->handleRequest(Request::capture());
