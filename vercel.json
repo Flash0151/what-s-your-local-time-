@@ -28,6 +28,8 @@
         "APP_KEY": "base64:L2aJ8V3cCngT261WO2mjdCC69ZXtYFDeM07bxazIcd4=",
         "APP_URL": "https://what-s-your-local-time.vercel.app",
         "SESSION_DRIVER": "cookie",
-        "LOG_CHANNEL": "stderr"
+        "CACHE_STORE": "array",
+        "LOG_CHANNEL": "stderr",
+        "VIEW_COMPILED_PATH": "/tmp"
     }
 }
