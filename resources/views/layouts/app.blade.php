@@ -10,43 +10,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="q6vhzzbYKut63vBSu3iIqvzzvop2wlU5GGvcjDxt0Js" />
-    
-    <!-- Primary Meta Tags -->
     <title>What's your local time? — Simple Timezone Sharing</title>
-    <meta name="title" content="What's your local time? — Simple Timezone Sharing">
-    <meta name="description" content="The simplest way to convert and share meeting times across timezones. Share your local time with anyone, anywhere.">
-    <meta name="keywords" content="local time, timezone converter, world clock, meeting scheduler, share time, timezone sharing, what is my local time">
-    <meta name="author" content="TimeForYou">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="{{ url()->current() }}">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:title" content="What's your local time? — Simple Timezone Sharing">
-    <meta property="og:description" content="The simplest way to convert and share meeting times across timezones. Share your local time with anyone, anywhere.">
-    <meta property="og:image" content="{{ asset('images/og-image.png') }}">
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="{{ url()->current() }}">
-    <meta property="twitter:title" content="What's your local time? — Simple Timezone Sharing">
-    <meta property="twitter:description" content="The simplest way to convert and share meeting times across timezones. Share your local time with anyone, anywhere.">
-    <meta property="twitter:image" content="{{ asset('images/og-image.png') }}">
-
-    <!-- JSON-LD Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "What's your local time?",
-      "url": "{{ url('/') }}",
-      "description": "The simplest way to convert and share meeting times across timezones.",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "All"
-    }
-    </script>
-
     <!-- SVG Favicon/Logo -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232563eb%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><circle cx=%2212%22 cy=%2212%22 r=%2210%22></circle><polyline points=%2212 6 12 12 16 14%22></polyline></svg>">
     <script>
@@ -272,10 +236,26 @@
         </main>
 
         <footer class="py-12 border-t border-slate-50 dark:border-slate-900">
-            <div class="container mx-auto px-6 text-center space-y-4">
-                <div class="flex items-center justify-center gap-6">
+            <div class="container mx-auto px-6 text-center space-y-6">
+                <!-- Engagement Signal -->
+                <div x-data="{ feedbackSent: false }" class="pb-6">
+                    <div x-show="!feedbackSent" class="flex flex-col items-center gap-3">
+                        <span class="text-sm font-medium text-slate-500 dark:text-slate-400">Was this helpful?</span>
+                        <div class="flex items-center gap-4">
+                            <button @click="feedbackSent = true" class="px-4 py-2 text-sm font-bold text-blue-600 bg-blue-50 dark:bg-blue-900/20 rounded-full hover:bg-blue-100 dark:hover:bg-blue-900/40 transition-colors">Yes, thanks!</button>
+                            <button @click="feedbackSent = true" class="px-4 py-2 text-sm font-bold text-slate-500 bg-slate-50 dark:bg-slate-800 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">Not really</button>
+                        </div>
+                    </div>
+                    <div x-show="feedbackSent" x-cloak class="text-sm font-medium text-green-600 dark:text-green-400">
+                        Thank you for your feedback! 🚀
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
                     <a href="{{ route('home') }}" class="text-xs font-bold text-slate-400 dark:text-slate-600 hover:text-blue-600 transition-colors uppercase tracking-widest">Home</a>
+                    <a href="{{ route('about') }}" class="text-xs font-bold text-slate-400 dark:text-slate-600 hover:text-blue-600 transition-colors uppercase tracking-widest">About</a>
                     <a href="{{ route('how-it-works') }}" class="text-xs font-bold text-slate-400 dark:text-slate-600 hover:text-blue-600 transition-colors uppercase tracking-widest">How it works</a>
+                    <a href="{{ route('privacy-policy') }}" class="text-xs font-bold text-slate-400 dark:text-slate-600 hover:text-blue-600 transition-colors uppercase tracking-widest">Privacy Policy</a>
                     <a href="{{ route('report.show') }}" class="text-xs font-bold text-slate-400 dark:text-slate-600 hover:text-blue-600 transition-colors uppercase tracking-widest">Report Problem</a>
                 </div>
                 <p class="text-slate-400 dark:text-slate-600 text-sm font-medium">
