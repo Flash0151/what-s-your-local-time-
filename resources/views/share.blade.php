@@ -14,11 +14,22 @@
                     <h2 class="text-6xl font-black text-slate-900 dark:text-white tracking-tighter">
                         {{ $originalTime->format('h') }}:{{ $originalTime->format('i') }}<span class="text-slate-300 dark:text-slate-700 ml-1">{{ $originalTime->format('A') }}</span>
                     </h2>
-                    <div class="flex items-center justify-center gap-2">
+                    <div class="flex items-center justify-center gap-3">
                         @php
                             $fromTzParts = explode('/', $conversion->from_timezone);
                             $fromCity = str_replace('_', ' ', end($fromTzParts));
+                            $fromTzData = collect($results)->firstWhere('timezone', $conversion->from_timezone) 
+                                ?? collect($results)->first(); // Fallback
                         @endphp
+                        <div class="relative flex items-center justify-center">
+                            <span class="text-2xl">{{ $fromTzData['flag'] ?? '🌐' }}</span>
+                            <div class="absolute -bottom-1 -right-1 bg-white dark:bg-slate-900 rounded-full p-0.5 shadow-sm border border-slate-100 dark:border-slate-700">
+                                <svg class="w-2.5 h-2.5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                            </div>
+                        </div>
                         <span class="text-lg font-bold text-slate-600 dark:text-slate-400">{{ $fromCity }}</span>
                         <span class="text-slate-300 dark:text-slate-700">•</span>
                         <span class="text-sm font-black text-slate-400 uppercase tracking-widest">{{ $originalTime->format('T') }}</span>
@@ -34,7 +45,15 @@
             <div class="p-10 md:p-12 hover:bg-slate-50/30 dark:hover:bg-slate-800/10 transition-colors">
                 <div class="flex flex-col md:flex-row items-center justify-between gap-8">
                     <div class="flex items-center gap-6 text-center md:text-left">
-                        <span class="text-5xl">{{ $result['flag'] }}</span>
+                        <div class="relative flex items-center justify-center">
+                            <span class="text-5xl">{{ $result['flag'] }}</span>
+                            <div class="absolute -bottom-1 -right-1 bg-white dark:bg-slate-900 rounded-full p-1 shadow-md border border-slate-100 dark:border-slate-700">
+                                <svg class="w-4 h-4 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                            </div>
+                        </div>
                         <div>
                             <h3 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">{{ $result['city'] }}</h3>
                             <div class="flex items-center justify-center md:justify-start gap-2 mt-1">
@@ -43,12 +62,28 @@
                                 <span class="text-xs font-bold {{ $result['warning'] ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400' }}">
                                     {{ $result['warning'] ?? 'Same Day' }}
                                 </span>
+                                <!-- Dynamic Day/Night Icon -->
+                                @php
+                                    $targetHour = (int)$result['time']->format('H');
+                                    $isNight = $targetHour < 6 || $targetHour >= 18;
+                                @endphp
+                                <span class="ml-1">
+                                    @if($isNight)
+                                        <svg class="w-4 h-4 text-indigo-400" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                                        </svg>
+                                    @else
+                                        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <circle cx="12" cy="12" r="5"></circle>
+                                            <path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M17.66 6.34l1.42-1.42"></path>
+                                        </svg>
+                                    @endif
+                                </span>
                             </div>
                         </div>
                     </div>
 
                     <div class="flex items-center gap-6">
-                        <span class="text-4xl animate-bounce-slow">{{ $result['emoji'] }}</span>
                         <div class="text-center md:text-right">
                             <div class="text-4xl font-black text-blue-600 dark:text-blue-400 tracking-tighter">
                                 {{ $result['time']->format('h') }}:{{ $result['time']->format('i') }}<span class="text-blue-400/50 dark:text-blue-600/50 ml-1 text-2xl">{{ $result['time']->format('A') }}</span>
@@ -99,7 +134,11 @@
         <!-- Google Calendar -->
         <a href="{{ $googleCalendarUrl }}" target="_blank"
            class="w-full md:w-auto min-w-[300px] bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-8 rounded-[2rem] text-center space-y-3 hover:border-blue-100 dark:hover:border-blue-900 transition-all shadow-sm group">
-            <span class="text-3xl group-hover:scale-125 transition-transform inline-block">📅</span>
+            <div class="flex justify-center">
+                <svg class="w-10 h-10 text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+            </div>
             <div class="space-y-1">
                 <h4 class="text-[10px] font-black text-slate-400 dark:text-slate-600 uppercase tracking-widest">Add To</h4>
                 <p class="text-sm font-black text-slate-900 dark:text-white">Google Calendar</p>
@@ -119,11 +158,6 @@
 </div>
 
 <style>
-    @keyframes bounce-slow {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-6px); }
-    }
-    .animate-bounce-slow { animation: bounce-slow 3s ease-in-out infinite; }
 </style>
 
 <script>
