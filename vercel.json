@@ -2,7 +2,7 @@
     "version": 2,
     "framework": null,
     "outputDirectory": "public",
-    "buildCommand": "npm run build && rm public/index.php && echo 'APP_CONFIG_CACHE=/tmp/config.php' > .env",
+    "buildCommand": "npm run build && rm public/index.php",
     "functions": {
         "api/index.php": {
             "runtime": "vercel-php@0.7.3"
@@ -27,12 +27,7 @@
         "APP_DEBUG": "true",
         "APP_KEY": "base64:L2aJ8V3cCngT261WO2mjdCC69ZXtYFDeM07bxazIcd4=",
         "APP_URL": "https://what-s-your-local-time.vercel.app",
-        "VIEW_COMPILED_PATH": "/tmp/views",
         "SESSION_DRIVER": "cookie",
-        "CACHE_STORE": "array",
-        "LOG_CHANNEL": "stderr",
-        "APP_CONFIG_CACHE": "/tmp/config.php",
-        "APP_EVENTS_CACHE": "/tmp/events.php",
-        "APP_ROUTES_CACHE": "/tmp/routes.php"
+        "LOG_CHANNEL": "stderr"
     }
 }
