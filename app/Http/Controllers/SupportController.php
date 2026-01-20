@@ -29,7 +29,7 @@ class SupportController extends Controller
             return back()->with('success', 'Your report has been sent successfully! We will look into it as soon as possible.');
         } catch (\Exception $e) {
             \Log::error('Mail sending failed: ' . $e->getMessage());
-            return back()->withInput()->with('error', 'Error: ' . $e->getMessage());
+            return back()->withInput()->with('error', 'Sorry, there was an error sending your report. Please try again later.');
         }
     }
 }
