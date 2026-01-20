@@ -4,26 +4,25 @@
 <div class="max-w-4xl mx-auto" x-data="converterApp({{ json_encode($timezones) }})">
     <!-- Hero Section -->
     <div class="text-center mb-16">
-        <div class="inline-flex flex-col items-center group">
-            <div class="relative mb-8 transform group-hover:scale-110 transition-transform duration-500">
-                <div class="absolute inset-0 bg-blue-600/20 dark:bg-blue-400/20 blur-2xl rounded-full"></div>
-                <div class="relative flex items-center justify-center w-24 h-24 bg-gradient-to-br from-blue-600 to-blue-700 dark:from-blue-500 dark:to-blue-600 rounded-[2rem] shadow-2xl shadow-blue-600/30 dark:shadow-none overflow-hidden border-2 border-white/20">
-                    <svg class="w-12 h-12 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10" class="opacity-30"></circle>
-                        <path d="M12 6v6l4 2" class="animate-minute"></path>
-                        <path d="M12 12L8 14" class="opacity-50"></path>
-                        <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"></circle>
+        <div class="inline-flex flex-col items-center">
+            <span class="text-sm md:text-base font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.4em] mb-4">What's your</span>
+            <h1 class="text-5xl md:text-8xl font-black text-slate-900 dark:text-white tracking-tighter flex items-center justify-center gap-2 md:gap-4 leading-none">
+                <span>L</span>
+                <div class="relative w-[0.85em] h-[0.85em] flex items-center justify-center">
+                    <svg class="w-full h-full text-blue-600 dark:text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <!-- Minute Hand -->
+                        <line x1="12" y1="12" x2="12" y2="6" class="animate-minute"></line>
+                        <!-- Hour Hand -->
+                        <line x1="12" y1="12" x2="16" y2="12" class="animate-hour"></line>
                     </svg>
-                    <div class="absolute inset-0 bg-gradient-to-t from-white/10 to-transparent"></div>
                 </div>
-            </div>
-            <span class="text-sm md:text-base font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.4em] mb-4">What's your</span>
-            <h1 class="text-5xl md:text-8xl font-black text-slate-900 dark:text-white tracking-tighter flex items-center justify-center leading-none">
-                <span>LOCAL</span>
-                <span class="ml-2 md:ml-4 text-blue-600 dark:text-blue-400">TIME</span>
-                <span class="ml-2 md:ml-4 text-blue-600 dark:text-blue-400 relative flex items-center">
+                <span>CAL TIME</span>
+                <span class="text-blue-600 dark:text-blue-400 relative flex items-center ml-2">
                     <svg class="w-[0.6em] h-[0.8em]" viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 28v.01M12 4c5 0 8 3 8 7 0 5-8 7-8 12" />
+                        <!-- Subtle clock hand detail on the question mark -->
+                        <path d="M12 11l3 2" class="opacity-40" stroke-width="3" />
                     </svg>
                 </span>
             </h1>
@@ -109,7 +108,7 @@
                                     </button>
                                 </template>
                             </div>
-
+                        
                         <!-- Current Selection Display (Small) -->
                         <div x-show="!open" class="mt-4 ml-6 flex items-center gap-3 text-slate-400 dark:text-slate-500">
                             <div class="relative flex items-center justify-center">
@@ -126,7 +125,7 @@
                             <span x-text="selectedData.abbr" class="text-[10px] font-black uppercase tracking-widest"></span>
                             <span class="text-[10px] uppercase tracking-widest opacity-30 ml-auto mr-6">Selected</span>
                         </div>
-                        </div>
+                        
 
                         <div class="flex gap-4">
                             <div class="flex-1 space-y-2">
