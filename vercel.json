@@ -29,6 +29,7 @@
         "APP_URL": "https://what-s-your-local-time.vercel.app",
         "VIEW_COMPILED_PATH": "/tmp/views",
         "SESSION_DRIVER": "cookie",
+        "CACHE_STORE": "array",
         "LOG_CHANNEL": "stderr",
         "APP_CONFIG_CACHE": "/tmp/config.php",
         "APP_EVENTS_CACHE": "/tmp/events.php",
