@@ -5,34 +5,44 @@
     <!-- Hero Section -->
     <div class="text-center mb-16">
         <div class="inline-flex flex-col items-center">
-            <span class="text-xs md:text-sm font-bold text-blue-600 dark:text-blue-400 uppercase tracking-[0.5em] mb-4 bg-blue-50 dark:bg-blue-900/20 px-4 py-1.5 rounded-full">Fast • Clean • Smooth</span>
+            <span class="text-sm md:text-base font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.4em] mb-4">What's your</span>
             <h1 class="text-5xl md:text-8xl font-black text-slate-900 dark:text-white tracking-tighter flex items-center justify-center gap-2 md:gap-4 leading-none">
                 <span>L</span>
                 <div class="relative w-[0.85em] h-[0.85em] flex items-center justify-center">
-                    <i data-lucide="clock" class="w-full h-full text-blue-600 dark:text-blue-400 animate-pulse"></i>
+                    <svg class="w-full h-full text-blue-600 dark:text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <!-- Minute Hand -->
+                        <line x1="12" y1="12" x2="12" y2="6" class="animate-minute"></line>
+                        <!-- Hour Hand -->
+                        <line x1="12" y1="12" x2="16" y2="12" class="animate-hour"></line>
+                    </svg>
                 </div>
                 <span>CAL TIME</span>
                 <span class="text-blue-600 dark:text-blue-400 relative flex items-center ml-2">
-                    <i data-lucide="help-circle" class="w-[0.7em] h-[0.7em]"></i>
+                    <svg class="w-[0.6em] h-[0.8em]" viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 28v.01M12 4c5 0 8 3 8 7 0 5-8 7-8 12" />
+                        <!-- Subtle clock hand detail on the question mark -->
+                        <path d="M12 11l3 2" class="opacity-40" stroke-width="3" />
+                    </svg>
                 </span>
             </h1>
         </div>
-        <p class="text-lg md:text-xl text-slate-500 dark:text-slate-400 font-medium max-w-2xl mx-auto mt-8 leading-relaxed">
-            The professional way to convert and share meeting times across <span class="text-slate-900 dark:text-white font-bold">global timezones</span>.
+        <p class="text-xl text-slate-500 dark:text-slate-400 font-medium max-w-2xl mx-auto mt-8">
+            The simplest way to convert and share meeting times across timezones.
         </p>
     </div>
 
     <!-- Main Converter Card -->
-    <div class="bg-white dark:bg-slate-900 rounded-[2.5rem] shadow-[0_40px_100px_-15px_rgba(0,0,0,0.08)] dark:shadow-[0_40px_100px_-15px_rgba(0,0,0,0.4)] p-8 md:p-16 border border-slate-100 dark:border-slate-800 transition-all duration-500 hover:shadow-[0_50px_120px_-20px_rgba(0,0,0,0.12)]">
-        <form action="{{ route('convert') }}" method="POST" class="space-y-12 md:space-y-16">
+    <div class="bg-white dark:bg-slate-900 rounded-[3rem] shadow-[0_40px_80px_-15px_rgba(0,0,0,0.05)] dark:shadow-[0_40px_80px_-15px_rgba(0,0,0,0.3)] p-12 md:p-16 border border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <form action="{{ route('convert') }}" method="POST" class="space-y-16">
             @csrf
             
             <!-- Two Column Comparison Input -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-start relative">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-start relative">
                 <!-- Left: From -->
-                <div class="space-y-6 md:space-y-8">
-                    <div class="flex items-center gap-3 text-blue-600 dark:text-blue-400 font-bold tracking-widest text-[10px] uppercase bg-blue-50 dark:bg-blue-900/20 w-fit px-3 py-1 rounded-lg">
-                        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                <div class="space-y-8">
+                    <div class="flex items-center gap-3 text-blue-600 dark:text-blue-400 font-bold tracking-widest text-xs uppercase">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                         <span>Your Location</span>
                     </div>
                     
@@ -42,37 +52,33 @@
                             <input type="hidden" name="from_timezone" :value="selected">
                             <div class="relative group">
                                 <div class="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-600 transition-colors">
-                                    <i data-lucide="search" class="w-5 h-5"></i>
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                                 </div>
                                 <input type="text" x-model="search" @focus="open = true; if(!isMulti) search = ''" @click.away="open = false; if(!isMulti) search = selectedData.city"
                                        @keydown.enter.prevent="if(filteredTimezones.length > 0) select(filteredTimezones[0])"
                                        placeholder="Search city or country..."
-                                       class="w-full pl-14 pr-6 py-5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-2xl text-lg font-bold text-slate-900 dark:text-white shadow-sm focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all outline-none">
+                                       class="w-full pl-16 pr-6 py-6 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-[2rem] text-xl font-bold text-slate-900 dark:text-white shadow-[0_10px_30px_-10px_rgba(0,0,0,0.05)] focus:shadow-[0_20px_40px_-15px_rgba(37,99,235,0.1)] focus:border-blue-200 dark:focus:border-blue-900 transition-all outline-none">
                             </div>
 
                             <!-- Dropdown Results -->
                             <div x-show="open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0"
-                                 class="absolute z-50 left-0 right-0 mt-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-3xl shadow-2xl overflow-hidden max-h-[400px] flex flex-col">
-                                <div class="overflow-y-auto py-2">
-                                    <div x-show="filteredTimezones.length === 0" class="px-8 py-6 text-slate-400 italic text-sm text-center">No results found...</div>
+                                 class="absolute z-50 left-0 right-0 mt-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-[2.5rem] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1)] overflow-hidden max-h-[400px] flex flex-col">
+                                <div class="overflow-y-auto py-4">
+                                    <div x-show="filteredTimezones.length === 0" class="px-8 py-4 text-slate-400 italic text-sm">No results found...</div>
                                     <template x-for="tz in filteredTimezones" :key="tz.id">
                                         <button type="button" @click="select(tz)"
-                                                class="w-full flex items-center gap-4 px-6 py-4 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors text-left group">
-                                            <span x-text="tz.flag" class="text-2xl"></span>
+                                                class="w-full flex items-center gap-4 px-8 py-4 hover:bg-slate-50 dark:hover:bg-blue-900/30 transition-colors text-left group">
+                                            <span x-text="tz.flag" class="text-3xl"></span>
                                             <div class="flex flex-col min-w-0">
                                                 <div class="flex items-center gap-2">
-                                                    <span x-text="tz.city" class="font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors"></span>
-                                                    <span x-text="tz.abbr" class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 uppercase"></span>
+                                                    <span x-text="tz.city" class="font-bold text-slate-900 dark:text-white text-lg group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors"></span>
+                                                    <span x-text="tz.abbr" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-400 dark:text-slate-500 uppercase"></span>
                                                 </div>
-                                                <span x-text="tz.country" class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider"></span>
+                                                <span x-text="tz.country" class="text-xs font-bold text-slate-400 uppercase tracking-widest"></span>
                                             </div>
                                             <div x-show="selected === tz.id" class="ml-auto">
-                                                <i data-lucide="check" class="w-4 h-4 text-blue-600"></i>
+                                                <div class="w-2 h-2 rounded-full bg-blue-600"></div>
                                             </div>
-                                        </button>
-                                    </template>
-                                </div>
-                            </div>
                                             <!-- Favorite Toggle -->
                                             <button type="button" @click.stop="toggleFavorite(tz.id)" 
                                                     class="ml-2 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
@@ -103,39 +109,47 @@
                                 </template>
                             </div>
 
-                            <!-- Current Selection Display (Small) -->
-                            <div x-show="!open" class="mt-4 ml-6 flex items-center gap-2 text-slate-400 dark:text-slate-500">
-                                <span x-text="selectedData.flag"></span>
-                                <span x-text="selectedData.city" class="text-sm font-bold"></span>
-                                <span class="text-xs opacity-50">•</span>
-                                <span x-text="selectedData.abbr" class="text-[10px] font-black uppercase tracking-widest"></span>
-                                <span class="text-[10px] uppercase tracking-widest opacity-30 ml-auto mr-6">Selected</span>
+                        <!-- Current Selection Display (Small) -->
+                        <div x-show="!open" class="mt-4 ml-6 flex items-center gap-3 text-slate-400 dark:text-slate-500">
+                            <div class="relative flex items-center justify-center">
+                                <span x-text="selectedData.flag" class="text-xl"></span>
+                                <div class="absolute -bottom-1 -right-1 bg-white dark:bg-slate-800 rounded-full p-0.5 shadow-sm border border-slate-100 dark:border-slate-700">
+                                    <svg class="w-2.5 h-2.5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                </div>
                             </div>
+                            <span x-text="selectedData.city" class="text-sm font-bold"></span>
+                            <span class="text-xs opacity-50">•</span>
+                            <span x-text="selectedData.abbr" class="text-[10px] font-black uppercase tracking-widest"></span>
+                            <span class="text-[10px] uppercase tracking-widest opacity-30 ml-auto mr-6">Selected</span>
+                        </div>
                         </div>
 
                         <div class="flex gap-4">
                             <div class="flex-1 space-y-2">
-                                <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest ml-4">Date</label>
+                                <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-6">Date</label>
                                 <div class="relative group">
                                     <div class="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-600 transition-colors pointer-events-none z-10">
-                                        <i data-lucide="calendar" class="w-4 h-4"></i>
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                                     </div>
                                     <input type="text" name="date" x-model="date" id="date-picker" required
-                                           class="w-full pl-14 pr-4 py-4 bg-slate-100/50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-2xl text-slate-900 dark:text-white font-bold focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none cursor-pointer text-sm md:text-base">
+                                           class="w-full pl-14 pr-8 py-4 bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-2xl text-slate-900 dark:text-white font-bold focus:bg-white dark:focus:bg-slate-800 focus:shadow-lg focus:shadow-blue-50/50 dark:focus:shadow-blue-900/10 transition-all outline-none cursor-pointer">
                                 </div>
                             </div>
                             <div class="flex-[1.5] space-y-2">
-                                <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest ml-4">Time</label>
-                                <div class="flex items-center gap-1 p-1 bg-slate-100/50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-2xl focus-within:ring-4 focus-within:ring-blue-500/10 transition-all">
+                                <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-6">Time</label>
+                                <div class="flex gap-1 p-1 bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-2xl">
                                     <input type="text" name="hour" x-model="hour" @input="hour = hour.replace(/[^0-9]/g, '').slice(0, 2); if(parseInt(hour) > 12) hour = '12'; if(parseInt(hour) === 0) hour = '01'" 
                                            placeholder="12" maxlength="2" required 
-                                           class="flex-1 bg-transparent py-3 text-slate-900 dark:text-white font-bold outline-none text-center appearance-none cursor-text w-10 text-lg md:text-xl">
-                                    <span class="text-slate-300 dark:text-slate-700 font-bold">:</span>
+                                           class="flex-1 bg-transparent py-3 text-slate-900 dark:text-white font-bold outline-none text-center appearance-none cursor-text w-12">
+                                    <span class="py-3 text-slate-300 dark:text-slate-700 font-bold">:</span>
                                     <input type="text" name="minute" x-model="minute" @input="minute = minute.replace(/[^0-9]/g, '').slice(0, 2); if(parseInt(minute) > 59) minute = '59'" 
                                            @blur="minute = minute.padStart(2, '0')"
                                            placeholder="00" maxlength="2" required 
-                                           class="flex-1 bg-transparent py-3 text-slate-900 dark:text-white font-bold outline-none text-center appearance-none cursor-text w-10 text-lg md:text-xl">
-                                    <select name="ampm" x-model="ampm" required class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 px-2 rounded-xl font-bold outline-none text-center appearance-none cursor-pointer transition-colors text-sm md:text-base">
+                                           class="flex-1 bg-transparent py-3 text-slate-900 dark:text-white font-bold outline-none text-center appearance-none cursor-text w-12">
+                                    <select name="ampm" x-model="ampm" required class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-bold outline-none text-center appearance-none cursor-pointer">
                                         <option value="AM">AM</option>
                                         <option value="PM">PM</option>
                                     </select>
@@ -148,19 +162,21 @@
                 <!-- Arrow & Swap Divider -->
                 <div class="hidden md:flex absolute left-1/2 top-[108px] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-4 z-10">
                     <button type="button" @click="swap()"
-                            class="w-12 h-12 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl dark:shadow-2xl text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 hover:scale-110 active:scale-95 transition-all group overflow-hidden relative">
-                        <div class="absolute inset-0 bg-blue-50 dark:bg-blue-900/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                        <i data-lucide="arrow-left-right" class="w-5 h-5 relative group-hover:rotate-180 transition-transform duration-500"></i>
+                            class="w-14 h-14 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-full flex items-center justify-center shadow-xl dark:shadow-2xl text-slate-300 dark:text-slate-600 hover:text-blue-600 dark:hover:text-blue-400 hover:scale-110 active:scale-95 transition-all group">
+                        <svg class="w-6 h-6 rotate-90 md:rotate-0 group-hover:rotate-180 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                        </svg>
                     </button>
                 </div>
 
                 <!-- Right: To -->
-                <div class="space-y-6 md:space-y-8">
-                    <div class="flex items-center justify-between text-slate-400 dark:text-slate-600 font-bold tracking-widest text-[10px] uppercase bg-slate-50 dark:bg-slate-800/50 w-fit px-3 py-1 rounded-lg">
+                <div class="space-y-8">
+                    <div class="flex items-center justify-between text-slate-400 dark:text-slate-600 font-bold tracking-widest text-xs uppercase">
                         <div class="flex items-center gap-3">
-                            <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                             <span>Converted Locations</span>
                         </div>
+                        <span x-text="to_timezones.length + ' selected'"></span>
                     </div>
 
                     <div class="space-y-6">
@@ -173,37 +189,33 @@
                             
                             <div class="relative group">
                                 <div class="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-600 transition-colors">
-                                    <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                                 </div>
                                 <input type="text" x-model="search" @focus="open = true; if(!isMulti) search = ''" @click.away="open = false; if(!isMulti) search = selectedData.city"
                                        @keydown.enter.prevent="if(filteredTimezones.length > 0) { select(filteredTimezones[0]); }"
                                        placeholder="Add another city or country..."
-                                       class="w-full pl-14 pr-6 py-5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-2xl text-lg font-bold text-slate-900 dark:text-white shadow-sm focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all outline-none">
+                                       class="w-full pl-16 pr-6 py-6 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-[2rem] text-xl font-bold text-slate-900 dark:text-white shadow-[0_10px_30px_-10px_rgba(0,0,0,0.05)] focus:shadow-[0_20px_40px_-15px_rgba(37,99,235,0.1)] focus:border-blue-200 dark:focus:border-blue-900 transition-all outline-none">
                             </div>
 
                             <!-- Dropdown Results -->
                             <div x-show="open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0"
-                                 class="absolute z-50 left-0 right-0 mt-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-3xl shadow-2xl overflow-hidden max-h-[400px] flex flex-col">
-                                <div class="overflow-y-auto py-2">
-                                    <div x-show="filteredTimezones.length === 0" class="px-8 py-6 text-slate-400 italic text-sm text-center">No results found...</div>
+                                 class="absolute z-50 left-0 right-0 mt-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-[2.5rem] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1)] overflow-hidden max-h-[400px] flex flex-col">
+                                <div class="overflow-y-auto py-4">
+                                    <div x-show="filteredTimezones.length === 0" class="px-8 py-4 text-slate-400 italic text-sm">No results found...</div>
                                     <template x-for="tz in filteredTimezones" :key="tz.id">
                                         <button type="button" @click="select(tz)"
-                                                class="w-full flex items-center gap-4 px-6 py-4 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors text-left group">
-                                            <span x-text="tz.flag" class="text-2xl"></span>
+                                                class="w-full flex items-center gap-4 px-8 py-4 hover:bg-slate-50 dark:hover:bg-blue-900/30 transition-colors text-left group">
+                                            <span x-text="tz.flag" class="text-3xl"></span>
                                             <div class="flex flex-col min-w-0">
                                                 <div class="flex items-center gap-2">
-                                                    <span x-text="tz.city" class="font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors"></span>
-                                                    <span x-text="tz.abbr" class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 uppercase"></span>
+                                                    <span x-text="tz.city" class="font-bold text-slate-900 dark:text-white text-lg group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors"></span>
+                                                    <span x-text="tz.abbr" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-400 dark:text-slate-500 uppercase"></span>
                                                 </div>
-                                                <span x-text="tz.country" class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider"></span>
+                                                <span x-text="tz.country" class="text-xs font-bold text-slate-400 uppercase tracking-widest"></span>
                                             </div>
                                             <div x-show="to_timezones.includes(tz.id)" class="ml-auto">
-                                                <i data-lucide="check" class="w-4 h-4 text-blue-600"></i>
+                                                <div class="w-2 h-2 rounded-full bg-blue-600"></div>
                                             </div>
-                                        </button>
-                                    </template>
-                                </div>
-                            </div>
                                             <!-- Favorite Toggle -->
                                             <button type="button" @click.stop="toggleFavorite(tz.id)" 
                                                     class="ml-2 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
@@ -240,11 +252,18 @@
                             <template x-for="(tzId, index) in to_timezones" :key="tzId">
                                 <div class="flex items-center justify-between p-5 bg-slate-50/50 dark:bg-slate-800/30 rounded-3xl border border-slate-100 dark:border-slate-700 group transition-all hover:bg-white dark:hover:bg-slate-800 hover:shadow-lg">
                                     <div class="flex items-center gap-4">
-                                        <span x-text="timezones.find(t => t.id === tzId)?.flag" class="text-3xl"></span>
+                                        <div class="relative flex items-center justify-center">
+                                            <span x-text="timezones.find(t => t.id === tzId)?.flag" class="text-3xl"></span>
+                                            <div class="absolute -bottom-1 -right-1 bg-white dark:bg-slate-800 rounded-full p-0.5 shadow-sm border border-slate-100 dark:border-slate-700">
+                                                <svg class="w-3 h-3 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                                    <circle cx="12" cy="12" r="10"></circle>
+                                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                                </svg>
+                                            </div>
+                                        </div>
                                         <div class="flex flex-col">
                                             <div class="flex items-center gap-2">
                                                 <span x-text="timezones.find(t => t.id === tzId)?.city" class="font-bold text-slate-900 dark:text-white"></span>
-                                                <span x-text="calculateLiveResult(tzId).emoji" class="text-sm"></span>
                                             </div>
                                             <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">
                                                 <span x-text="timezones.find(t => t.id === tzId)?.abbr"></span>
@@ -290,12 +309,12 @@
                 </div>
             </div>
 
-            <!-- Convert Button -->
-            <div class="pt-8 md:pt-12">
+            <!-- Sticky Submit Button -->
+            <div class="fixed md:relative bottom-6 left-6 right-6 md:bottom-0 md:left-0 md:right-0 z-40">
                 <button type="submit" 
-                        class="w-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 py-6 rounded-[2rem] text-xl font-black hover:bg-blue-600 dark:hover:bg-blue-400 hover:text-white dark:hover:text-slate-900 transition-all duration-300 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_-12px_rgba(37,99,235,0.25)] hover:-translate-y-1 flex items-center justify-center gap-4 group">
-                    <span>CONVERT NOW</span>
-                    <i data-lucide="arrow-right" class="w-6 h-6 group-hover:translate-x-2 transition-transform"></i>
+                        class="w-full bg-blue-600 dark:bg-blue-500 text-white py-6 px-8 rounded-[2rem] font-bold text-xl hover:bg-blue-700 dark:hover:bg-blue-400 transition-all duration-300 shadow-[0_20px_40px_-10px_rgba(37,99,235,0.4)] dark:shadow-[0_20px_40px_-10px_rgba(37,99,235,0.2)] hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-4 group">
+                    <span>Convert & Create Share Link</span>
+                    <svg class="w-6 h-6 group-hover:translate-x-2 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                 </button>
             </div>
         </form>
