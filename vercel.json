@@ -2,7 +2,7 @@
     "version": 2,
     "framework": null,
     "outputDirectory": "public",
-    "buildCommand": "npm run build && rm public/index.php",
+    "buildCommand": "npm run build && rm public/index.php && echo 'APP_CONFIG_CACHE=/tmp/config.php' > .env",
     "functions": {
         "api/index.php": {
             "runtime": "vercel-php@0.7.3"
