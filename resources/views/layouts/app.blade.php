@@ -244,11 +244,15 @@
         <footer class="py-12 border-t border-slate-50 dark:border-slate-900">
             <div class="container mx-auto px-6 text-center space-y-8">
                 <!-- Engagement Signal -->
-                <div class="py-6 px-8 bg-slate-50 dark:bg-slate-900/50 rounded-3xl inline-block border border-slate-100 dark:border-slate-800">
-                    <p class="text-slate-600 dark:text-slate-400 font-bold mb-4">Was this tool helpful?</p>
-                    <div class="flex items-center justify-center gap-4">
-                        <button class="px-6 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-400 hover:border-blue-500 hover:text-blue-600 transition-all active:scale-95">Yes, definitely! 👍</button>
-                        <button class="px-6 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-400 hover:border-blue-500 hover:text-blue-600 transition-all active:scale-95">Could be better 😕</button>
+                <div class="py-8 px-10 bg-slate-50 dark:bg-slate-900/40 rounded-[2.5rem] inline-block border border-slate-100 dark:border-slate-800/50 shadow-sm">
+                    <p class="text-slate-600 dark:text-slate-300 font-black text-lg tracking-tight mb-6">Was this tool helpful?</p>
+                    <div class="flex flex-wrap items-center justify-center gap-4">
+                        <button class="px-8 py-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-sm font-black text-slate-600 dark:text-slate-300 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 hover:shadow-xl hover:shadow-blue-500/10 transition-all active:scale-95 group">
+                            <span class="flex items-center gap-2">Yes, definitely! <span class="group-hover:scale-125 transition-transform">👍</span></span>
+                        </button>
+                        <button class="px-8 py-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-sm font-black text-slate-600 dark:text-slate-300 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 hover:shadow-xl hover:shadow-blue-500/10 transition-all active:scale-95 group">
+                            <span class="flex items-center gap-2">Could be better <span class="group-hover:scale-125 transition-transform">😕</span></span>
+                        </button>
                     </div>
                 </div>
 

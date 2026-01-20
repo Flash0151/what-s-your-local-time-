@@ -135,21 +135,21 @@
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                                     </div>
                                     <input type="text" name="date" x-model="date" id="date-picker" required
-                                           class="w-full pl-14 pr-8 py-4 bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-2xl text-slate-900 dark:text-white font-bold focus:bg-white dark:focus:bg-slate-800 focus:shadow-lg focus:shadow-blue-50/50 dark:focus:shadow-blue-900/10 transition-all outline-none cursor-pointer">
+                                           class="w-full pl-14 pr-8 py-5 bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-2xl text-slate-900 dark:text-white font-black text-lg focus:bg-white dark:focus:bg-slate-800 focus:shadow-xl focus:shadow-blue-500/10 transition-all outline-none cursor-pointer">
                                 </div>
                             </div>
                             <div class="flex-[1.5] space-y-2">
                                 <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-6">Time</label>
-                                <div class="flex gap-1 p-1 bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-2xl">
+                                <div class="flex gap-1 p-1.5 bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-2xl">
                                     <input type="text" name="hour" x-model="hour" @input="hour = hour.replace(/[^0-9]/g, '').slice(0, 2); if(parseInt(hour) > 12) hour = '12'; if(parseInt(hour) === 0) hour = '01'" 
                                            placeholder="12" maxlength="2" required 
-                                           class="flex-1 bg-transparent py-3 text-slate-900 dark:text-white font-bold outline-none text-center appearance-none cursor-text w-12">
-                                    <span class="py-3 text-slate-300 dark:text-slate-700 font-bold">:</span>
+                                           class="flex-1 bg-transparent py-3.5 text-slate-900 dark:text-white font-black text-lg outline-none text-center appearance-none cursor-text w-12">
+                                    <span class="py-3.5 text-slate-300 dark:text-slate-700 font-black text-lg">:</span>
                                     <input type="text" name="minute" x-model="minute" @input="minute = minute.replace(/[^0-9]/g, '').slice(0, 2); if(parseInt(minute) > 59) minute = '59'" 
                                            @blur="minute = minute.padStart(2, '0')"
                                            placeholder="00" maxlength="2" required 
-                                           class="flex-1 bg-transparent py-3 text-slate-900 dark:text-white font-bold outline-none text-center appearance-none cursor-text w-12">
-                                    <select name="ampm" x-model="ampm" required class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-bold outline-none text-center appearance-none cursor-pointer">
+                                           class="flex-1 bg-transparent py-3.5 text-slate-900 dark:text-white font-black text-lg outline-none text-center appearance-none cursor-text w-12">
+                                    <select name="ampm" x-model="ampm" required class="flex-1 bg-blue-600 text-white py-3.5 px-4 rounded-xl font-black text-sm outline-none text-center appearance-none cursor-pointer hover:bg-blue-700 transition-colors">
                                         <option value="AM">AM</option>
                                         <option value="PM">PM</option>
                                     </select>
