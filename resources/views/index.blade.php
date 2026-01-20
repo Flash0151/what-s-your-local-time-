@@ -95,14 +95,14 @@
                             <div class="mt-4 flex flex-wrap gap-2 px-6">
                                 <template x-for="tzId in favorites" :key="'fav-'+tzId">
                                     <button type="button" @click="select(timezones.find(t => t.id === tzId))"
-                                            class="flex items-center gap-1.5 px-3 py-1.5 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-100 dark:border-yellow-900/30 rounded-full text-[10px] font-bold text-yellow-700 dark:text-yellow-500 hover:scale-105 transition-transform">
+                                            class="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-[10px] font-bold text-slate-600 dark:text-slate-300 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 hover:shadow-lg hover:shadow-blue-500/10 transition-all active:scale-95">
                                         <span x-text="timezones.find(t => t.id === tzId)?.flag"></span>
                                         <span x-text="timezones.find(t => t.id === tzId)?.city"></span>
                                     </button>
                                 </template>
                                 <template x-for="tzId in recents.slice(0, 5)" :key="'rec-'+tzId">
                                     <button type="button" @click="select(timezones.find(t => t.id === tzId))"
-                                            class="flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-full text-[10px] font-bold text-slate-500 dark:text-slate-400 hover:scale-105 transition-transform">
+                                            class="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-[10px] font-bold text-slate-500 dark:text-slate-400 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 hover:shadow-lg hover:shadow-blue-500/10 transition-all active:scale-95">
                                         <span x-text="timezones.find(t => t.id === tzId)?.flag"></span>
                                         <span x-text="timezones.find(t => t.id === tzId)?.city"></span>
                                     </button>
@@ -312,8 +312,8 @@
                 <div class="flex flex-wrap justify-center gap-3">
                     <template x-for="tz in popularTimezones" :key="tz.id">
                         <button type="button" @click="addTimezone(tz.id)"
-                                :class="to_timezones.includes(tz.id) ? 'bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400' : 'bg-white dark:bg-slate-800 border-slate-100 dark:border-slate-700 text-slate-600 dark:text-slate-400'"
-                                class="flex items-center gap-2 px-4 py-3 rounded-2xl border font-bold text-sm transition-all hover:scale-105 active:scale-95 shadow-sm">
+                                :class="to_timezones.includes(tz.id) ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-500/30' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400'"
+                                class="flex items-center gap-2 px-4 py-3 rounded-2xl border font-bold text-sm transition-all hover:-translate-y-1 active:scale-95 shadow-sm">
                             <span x-text="tz.flag"></span>
                             <span x-text="tz.city"></span>
                         </button>
