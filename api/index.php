@@ -10,9 +10,17 @@ error_reporting(E_ALL);
 define('LARAVEL_START', microtime(true));
 
 // Register the Composer autoloader...
-require __DIR__.'/../vendor/autoload.php';
+$autoload = __DIR__.'/../vendor/autoload.php';
+if (!file_exists($autoload)) {
+    die('Autoload file not found at: '.$autoload);
+}
+require $autoload;
 
 // Bootstrap Laravel and handle the request...
-$app = require_once __DIR__.'/../bootstrap/app.php';
+$bootstrap = __DIR__.'/../bootstrap/app.php';
+if (!file_exists($bootstrap)) {
+    die('Bootstrap file not found at: '.$bootstrap);
+}
+$app = require_once $bootstrap;
 
 $app->handleRequest(Request::capture());
