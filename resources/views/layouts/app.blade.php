@@ -10,43 +10,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="q6vhzzbYKut63vBSu3iIqvzzvop2wlU5GGvcjDxt0Js" />
-    
-    <!-- Primary Meta Tags -->
     <title>What's your local time? — Simple Timezone Sharing</title>
-    <meta name="title" content="What's your local time? — Simple Timezone Sharing">
-    <meta name="description" content="The simplest way to convert and share meeting times across timezones. Share your local time with anyone, anywhere.">
-    <meta name="keywords" content="local time, timezone converter, world clock, meeting scheduler, share time, timezone sharing, what is my local time">
-    <meta name="author" content="TimeForYou">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="{{ url()->current() }}">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:title" content="What's your local time? — Simple Timezone Sharing">
-    <meta property="og:description" content="The simplest way to convert and share meeting times across timezones. Share your local time with anyone, anywhere.">
-    <meta property="og:image" content="{{ asset('images/og-image.png') }}">
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="{{ url()->current() }}">
-    <meta property="twitter:title" content="What's your local time? — Simple Timezone Sharing">
-    <meta property="twitter:description" content="The simplest way to convert and share meeting times across timezones. Share your local time with anyone, anywhere.">
-    <meta property="twitter:image" content="{{ asset('images/og-image.png') }}">
-
-    <!-- JSON-LD Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "What's your local time?",
-      "url": "{{ url('/') }}",
-      "description": "The simplest way to convert and share meeting times across timezones.",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "All"
-    }
-    </script>
-
     <!-- SVG Favicon/Logo -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232563eb%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><circle cx=%2212%22 cy=%2212%22 r=%2210%22></circle><polyline points=%2212 6 12 12 16 14%22></polyline></svg>">
     <script>
@@ -234,10 +198,11 @@
                 
                 <div class="flex items-center gap-6">
                     <nav class="hidden md:flex items-center gap-8">
-                        <a href="{{ route('home') }}" class="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Home</a>
-                        <a href="{{ route('about') }}" class="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">About</a>
-                        <a href="{{ route('how-it-works') }}" class="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">How it works</a>
-                        <a href="{{ route('report.show') }}" class="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Report Problem</a>
+                        <a href="{{ route('home') }}" class="text-sm font-medium {{ Request::routeIs('home') ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400' }} hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Home</a>
+                        <a href="{{ route('about') }}" class="text-sm font-medium {{ Request::routeIs('about') ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400' }} hover:text-blue-600 dark:hover:text-blue-400 transition-colors">About</a>
+                        <a href="{{ route('how-it-works') }}" class="text-sm font-medium {{ Request::routeIs('how-it-works') ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400' }} hover:text-blue-600 dark:hover:text-blue-400 transition-colors">How it works</a>
+                        <a href="{{ route('privacy') }}" class="text-sm font-medium {{ Request::routeIs('privacy') ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400' }} hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Privacy Policy</a>
+                        <a href="{{ route('report.show') }}" class="text-sm font-medium {{ Request::routeIs('report.show') ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400' }} hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Report Problem</a>
                     </nav>
 
                     <!-- Dark Mode Toggle -->
@@ -264,11 +229,11 @@
                  x-transition:enter-start="opacity-0 -translate-y-4"
                  x-transition:enter-end="opacity-100 translate-y-0"
                  class="md:hidden absolute top-full left-0 right-0 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 p-6 space-y-4 shadow-xl">
-                <a href="{{ route('home') }}" @click="mobileMenuOpen = false" class="block text-base font-bold text-slate-600 dark:text-slate-400 hover:text-blue-600 transition-colors">Home</a>
-                <a href="{{ route('about') }}" @click="mobileMenuOpen = false" class="block text-base font-bold text-slate-600 dark:text-slate-400 hover:text-blue-600 transition-colors">About</a>
-                <a href="{{ route('how-it-works') }}" @click="mobileMenuOpen = false" class="block text-base font-bold text-slate-600 dark:text-slate-400 hover:text-blue-600 transition-colors">How it works</a>
-                <a href="{{ route('privacy-policy') }}" @click="mobileMenuOpen = false" class="block text-base font-bold text-slate-600 dark:text-slate-400 hover:text-blue-600 transition-colors">Privacy Policy</a>
-                <a href="{{ route('report.show') }}" @click="mobileMenuOpen = false" class="block text-base font-bold text-slate-600 dark:text-slate-400 hover:text-blue-600 transition-colors">Report Problem</a>
+                <a href="{{ route('home') }}" @click="mobileMenuOpen = false" class="block text-base font-bold {{ Request::routeIs('home') ? 'text-blue-600' : 'text-slate-600 dark:text-slate-400' }} hover:text-blue-600 transition-colors">Home</a>
+                <a href="{{ route('about') }}" @click="mobileMenuOpen = false" class="block text-base font-bold {{ Request::routeIs('about') ? 'text-blue-600' : 'text-slate-600 dark:text-slate-400' }} hover:text-blue-600 transition-colors">About</a>
+                <a href="{{ route('how-it-works') }}" @click="mobileMenuOpen = false" class="block text-base font-bold {{ Request::routeIs('how-it-works') ? 'text-blue-600' : 'text-slate-600 dark:text-slate-400' }} hover:text-blue-600 transition-colors">How it works</a>
+                <a href="{{ route('privacy') }}" @click="mobileMenuOpen = false" class="block text-base font-bold {{ Request::routeIs('privacy') ? 'text-blue-600' : 'text-slate-600 dark:text-slate-400' }} hover:text-blue-600 transition-colors">Privacy Policy</a>
+                <a href="{{ route('report.show') }}" @click="mobileMenuOpen = false" class="block text-base font-bold {{ Request::routeIs('report.show') ? 'text-blue-600' : 'text-slate-600 dark:text-slate-400' }} hover:text-blue-600 transition-colors">Report Problem</a>
             </div>
         </header>
 
@@ -277,10 +242,21 @@
         </main>
 
         <footer class="py-12 border-t border-slate-50 dark:border-slate-900">
-            <div class="container mx-auto px-6 text-center space-y-4">
-                <div class="flex items-center justify-center gap-6">
+            <div class="container mx-auto px-6 text-center space-y-8">
+                <!-- Engagement Signal -->
+                <div class="py-6 px-8 bg-slate-50 dark:bg-slate-900/50 rounded-3xl inline-block border border-slate-100 dark:border-slate-800">
+                    <p class="text-slate-600 dark:text-slate-400 font-bold mb-4">Was this tool helpful?</p>
+                    <div class="flex items-center justify-center gap-4">
+                        <button class="px-6 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-400 hover:border-blue-500 hover:text-blue-600 transition-all active:scale-95">Yes, definitely! 👍</button>
+                        <button class="px-6 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-400 hover:border-blue-500 hover:text-blue-600 transition-all active:scale-95">Could be better 😕</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
                     <a href="{{ route('home') }}" class="text-xs font-bold text-slate-400 dark:text-slate-600 hover:text-blue-600 transition-colors uppercase tracking-widest">Home</a>
+                    <a href="{{ route('about') }}" class="text-xs font-bold text-slate-400 dark:text-slate-600 hover:text-blue-600 transition-colors uppercase tracking-widest">About</a>
                     <a href="{{ route('how-it-works') }}" class="text-xs font-bold text-slate-400 dark:text-slate-600 hover:text-blue-600 transition-colors uppercase tracking-widest">How it works</a>
+                    <a href="{{ route('privacy') }}" class="text-xs font-bold text-slate-400 dark:text-slate-600 hover:text-blue-600 transition-colors uppercase tracking-widest">Privacy Policy</a>
                     <a href="{{ route('report.show') }}" class="text-xs font-bold text-slate-400 dark:text-slate-600 hover:text-blue-600 transition-colors uppercase tracking-widest">Report Problem</a>
                 </div>
                 <p class="text-slate-400 dark:text-slate-600 text-sm font-medium">

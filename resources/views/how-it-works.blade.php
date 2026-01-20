@@ -7,7 +7,7 @@
             How it <span class="text-blue-600 dark:text-blue-400">Works</span>
         </h1>
         <p class="text-lg text-slate-600 dark:text-slate-400 font-medium">
-            Sharing time across timezones has never been this simple.
+            Planning a meeting with someone in another country can be confusing. This tool instantly converts your local time to their local time, shows day changes, and lets you share the exact moment without mistakes.
         </p>
     </div>
 

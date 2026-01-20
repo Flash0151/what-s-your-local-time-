@@ -12,13 +12,13 @@ Route::get('/report-problem', [SupportController::class, 'show'])->name('report.
 Route::post('/report-problem', [SupportController::class, 'submit'])->name('report.submit');
 
 Route::get('/how-it-works', function () {
-    return view('pages.how-it-works');
+    return view('how-it-works');
 })->name('how-it-works');
 
 Route::get('/about', function () {
-    return view('pages.about');
+    return view('about');
 })->name('about');
 
 Route::get('/privacy-policy', function () {
-    return view('pages.privacy-policy');
-})->name('privacy-policy');
+    return view('privacy');
+})->name('privacy');
