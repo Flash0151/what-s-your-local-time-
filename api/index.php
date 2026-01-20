@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Http\Request;
+use Illuminate\Contracts\Http\Kernel;
 
 // 1. Force error reporting ON immediately
 error_reporting(E_ALL);
@@ -19,10 +20,18 @@ try {
     if (!file_exists(__DIR__.'/../bootstrap/app.php')) {
         throw new Exception('bootstrap/app.php not found.');
     }
+    
+    // In Laravel 11/12, bootstrap/app.php returns an Application instance directly
+    // but it needs to be handled via the Kernel for the full request lifecycle.
     $app = require_once __DIR__.'/../bootstrap/app.php';
 
-    // 4. Handle the request
-    $app->handleRequest(Request::capture());
+    $kernel = $app->make(Kernel::class);
+
+    $response = $kernel->handle(
+        $request = Request::capture()
+    )->send();
+
+    $kernel->terminate($request, $response);
 
 } catch (Throwable $e) {
     // 5. If anything fails, scream the error to the screen
