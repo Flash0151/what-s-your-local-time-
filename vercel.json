@@ -37,10 +37,10 @@
         "APP_ROUTES_CACHE": "/tmp/routes.php",
         "MAIL_MAILER": "smtp",
         "MAIL_HOST": "smtp.gmail.com",
-        "MAIL_PORT": "465",
-        "MAIL_USERNAME": "flash1fast151@gmail.com",
-        "MAIL_PASSWORD": "vryj emez xdth kmtb",
-        "MAIL_ENCRYPTION": "tls",
+         "MAIL_PORT": "587",
+         "MAIL_USERNAME": "flash1fast151@gmail.com",
+         "MAIL_PASSWORD": "vryj emez xdth kmtb",
+         "MAIL_ENCRYPTION": "tls",
         "MAIL_FROM_ADDRESS": "flash1fast151@gmail.com",
         "MAIL_FROM_NAME": "TimeForYou Support"
     }
