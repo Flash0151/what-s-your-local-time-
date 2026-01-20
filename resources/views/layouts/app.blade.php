@@ -173,23 +173,25 @@
     <div class="relative min-h-screen flex flex-col" x-data="{ mobileMenuOpen: false }">
         <header class="py-6 border-b border-slate-50 dark:border-slate-900 backdrop-blur-sm sticky top-0 z-50">
             <div class="container mx-auto px-6 flex items-center justify-between">
-                <a href="{{ route('home') }}" class="flex flex-col group">
-                    <span class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.3em] leading-none mb-1">What's your</span>
-                    <div class="flex items-center text-xl font-black text-slate-900 dark:text-white tracking-tighter leading-none">
-                        <span>L</span>
-                        <span class="mx-0.5 text-blue-600 dark:text-blue-400">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <line x1="12" y1="12" x2="12" y2="7" class="animate-minute"></line>
-                                <line x1="12" y1="12" x2="15" y2="12" class="animate-hour"></line>
+                <a href="{{ route('home') }}" class="flex items-center gap-3 group">
+                    <div class="relative flex items-center justify-center">
+                        <div class="absolute inset-0 bg-blue-600/20 dark:bg-blue-400/20 blur-lg rounded-full group-hover:bg-blue-600/30 dark:group-hover:bg-blue-400/30 transition-all duration-500"></div>
+                        <div class="relative flex items-center justify-center w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 dark:from-blue-500 dark:to-blue-600 rounded-xl shadow-lg shadow-blue-600/20 dark:shadow-none transform group-hover:scale-105 transition-all duration-500 overflow-hidden">
+                            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10" class="opacity-30"></circle>
+                                <path d="M12 6v6l4 2" class="animate-minute"></path>
+                                <path d="M12 12L8 14" class="opacity-50"></path>
+                                <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"></circle>
                             </svg>
-                        </span>
-                        <span>CAL TIME</span>
-                        <span class="ml-1 text-blue-600 dark:text-blue-400 inline-flex">
-                            <svg class="w-4 h-6" viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 26v.01M12 4c5 0 8 3 8 7 0 5-8 7-8 12" />
-                            </svg>
-                        </span>
+                            <div class="absolute inset-0 bg-gradient-to-t from-white/10 to-transparent"></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.3em] leading-none mb-1">What's your</span>
+                        <div class="flex items-center text-xl font-black text-slate-900 dark:text-white tracking-tighter leading-none">
+                            <span>LOCAL</span>
+                            <span class="ml-1.5 text-blue-600 dark:text-blue-400">TIME</span>
+                        </div>
                     </div>
                 </a>
                 
