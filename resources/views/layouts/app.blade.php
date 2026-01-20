@@ -39,7 +39,6 @@
         }
     </script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         body { font-family: 'Inter', sans-serif; }
         
@@ -179,25 +178,25 @@
                     <div class="flex items-center text-xl font-black text-slate-900 dark:text-white tracking-tighter leading-none">
                         <span>L</span>
                         <span class="mx-0.5 text-blue-600 dark:text-blue-400">
-                            <i data-lucide="clock" class="w-5 h-5 animate-pulse"></i>
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="12" x2="12" y2="7" class="animate-minute"></line>
+                                <line x1="12" y1="12" x2="15" y2="12" class="animate-hour"></line>
+                            </svg>
                         </span>
                         <span>CAL TIME</span>
                         <span class="ml-1 text-blue-600 dark:text-blue-400 inline-flex">
-                            <i data-lucide="help-circle" class="w-4 h-6"></i>
+                            <svg class="w-4 h-6" viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 26v.01M12 4c5 0 8 3 8 7 0 5-8 7-8 12" />
+                            </svg>
                         </span>
                     </div>
                 </a>
                 
                 <div class="flex items-center gap-6">
                     <nav class="hidden md:flex items-center gap-8">
-                        <a href="{{ route('how-it-works') }}" class="text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-2">
-                            <i data-lucide="info" class="w-4 h-4"></i>
-                            How it works
-                        </a>
-                        <a href="{{ route('report.show') }}" class="text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-2">
-                            <i data-lucide="alert-circle" class="w-4 h-4"></i>
-                            Report Problem
-                        </a>
+                        <a href="{{ route('how-it-works') }}" class="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">How it works</a>
+                        <a href="{{ route('report.show') }}" class="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Report Problem</a>
                     </nav>
 
                     <!-- Dark Mode Toggle -->
@@ -206,14 +205,14 @@
                             role="switch"
                             :aria-checked="darkMode"
                             aria-label="Toggle dark mode"
-                            class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md focus:outline-none">
-                        <i x-show="!darkMode" data-lucide="moon" class="w-5 h-5"></i>
-                        <i x-show="darkMode" data-lucide="sun" class="w-5 h-5"></i>
+                            class="p-2 rounded-xl bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 border border-slate-200 dark:border-slate-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-slate-950">
+                        <svg x-show="!darkMode" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                        <svg x-show="darkMode" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m3.343-5.657l-.707.707m12.728 12.728l-.707.707M6.343 17.657l-.707-.707M17.657 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                     </button>
 
                     <button class="md:hidden p-2 text-slate-600 dark:text-slate-400" @click="mobileMenuOpen = !mobileMenuOpen">
-                        <i x-show="!mobileMenuOpen" data-lucide="menu" class="w-6 h-6"></i>
-                        <i x-show="mobileMenuOpen" data-lucide="x" class="w-6 h-6"></i>
+                        <svg x-show="!mobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                        <svg x-show="mobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                     </button>
                 </div>
             </div>
@@ -246,8 +245,5 @@
             </div>
         </footer>
     </div>
-    <script>
-        lucide.createIcons();
-    </script>
 </body>
 </html>
