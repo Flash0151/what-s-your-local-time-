@@ -324,8 +324,8 @@
             <!-- Sticky Submit Button -->
             <div class="fixed md:relative bottom-6 left-6 right-6 md:bottom-0 md:left-0 md:right-0 z-40">
                 <button type="submit" 
-                        class="w-full bg-blue-600 dark:bg-blue-500 text-white py-6 px-8 rounded-[2rem] font-bold text-xl hover:bg-blue-700 dark:hover:bg-blue-400 transition-all duration-300 shadow-[0_20px_40px_-10px_rgba(37,99,235,0.4)] dark:shadow-[0_20px_40px_-10px_rgba(37,99,235,0.2)] hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-4 group">
-                    <span>Convert & Create Share Link</span>
+                        class="w-full bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-500 dark:to-blue-600 text-white py-5 px-8 rounded-3xl font-black text-lg tracking-tight transition-all duration-300 shadow-[0_20px_50px_-10px_rgba(37,99,235,0.5)] dark:shadow-[0_20px_50px_-10px_rgba(37,99,235,0.3)] hover:shadow-[0_30px_60px_-10px_rgba(37,99,235,0.6)] hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-4 group">
+                    <span class="drop-shadow-sm">Convert & Create Share Link</span>
                     <svg class="w-6 h-6 group-hover:translate-x-2 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                 </button>
             </div>
