@@ -34,6 +34,19 @@
     <meta property="twitter:description" content="The simplest way to convert and share meeting times across timezones. Share your local time with anyone, anywhere.">
     <meta property="twitter:image" content="{{ asset('images/og-image.png') }}">
 
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "What's your local time?",
+      "url": "{{ url('/') }}",
+      "description": "The simplest way to convert and share meeting times across timezones.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+    </script>
+
     <!-- SVG Favicon/Logo -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232563eb%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><circle cx=%2212%22 cy=%2212%22 r=%2210%22></circle><polyline points=%2212 6 12 12 16 14%22></polyline></svg>">
     <script>
