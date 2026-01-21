@@ -338,14 +338,11 @@
                 </div>
 
                 <!-- Submit Button -->
-                <div class="pt-12 flex justify-center">
+                <div class="pt-12">
                     <button type="submit" 
-                            class="w-full md:max-w-2xl bg-blue-600 dark:bg-blue-500 text-white py-8 px-10 md:px-16 rounded-[2.5rem] md:rounded-[3.5rem] font-black text-xl md:text-3xl tracking-tight transition-all duration-300 shadow-[0_20px_50px_-10px_rgba(37,99,235,0.45)] dark:shadow-[0_20px_50px_-10px_rgba(37,99,235,0.3)] hover:shadow-[0_30px_60px_-10px_rgba(37,99,235,0.55)] hover:-translate-y-1 active:scale-95 active:translate-y-[1px] flex items-center justify-between gap-6 group">
-                        <div class="flex flex-col items-start text-left leading-[1.1]">
-                            <span class="drop-shadow-sm">Convert & Create</span>
-                            <span class="drop-shadow-sm">Share Link</span>
-                        </div>
-                        <svg class="w-8 h-8 md:w-10 md:h-10 group-hover:translate-x-3 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            class="w-full bg-blue-600 dark:bg-blue-500 text-white py-6 px-8 rounded-[2rem] font-black text-xl tracking-tight transition-all duration-300 shadow-[0_20px_50px_-10px_rgba(37,99,235,0.45)] dark:shadow-[0_20px_50px_-10px_rgba(37,99,235,0.3)] hover:shadow-[0_30px_60px_-10px_rgba(37,99,235,0.55)] hover:-translate-y-1 active:scale-95 active:translate-y-[1px] flex items-center justify-center gap-4 group">
+                        <span class="drop-shadow-sm">Convert & Create Share Link</span>
+                        <svg class="w-6 h-6 group-hover:translate-x-2 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                     </button>
                 </div>
             </div>
