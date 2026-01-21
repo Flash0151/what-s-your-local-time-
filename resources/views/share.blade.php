@@ -3,103 +3,114 @@
 @section('content')
 <div class="max-w-4xl mx-auto">
     <!-- Main Result Card -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-[3rem] shadow-[0_40px_80px_-15px_rgba(0,0,0,0.05)] dark:shadow-[0_40px_80px_-15px_rgba(0,0,0,0.3)] overflow-hidden transition-colors duration-300">
-        <!-- Origin Section -->
-        <div class="p-12 md:p-16 bg-slate-50/50 dark:bg-slate-800/20 border-b border-slate-100 dark:border-slate-800/50">
-            <div class="text-center space-y-4">
-                <div class="flex items-center justify-center gap-3 text-slate-400 dark:text-slate-500">
-                    <span class="text-[10px] font-black uppercase tracking-[0.3em]">Original Meeting Time</span>
-                </div>
-                <div class="space-y-2">
-                    <h2 class="text-6xl font-black text-slate-900 dark:text-white tracking-tighter">
-                        {{ $originalTime->format('h') }}:{{ $originalTime->format('i') }}<span class="text-slate-300 dark:text-slate-700 ml-1">{{ $originalTime->format('A') }}</span>
-                    </h2>
-                    <div class="flex items-center justify-center gap-3">
-                        @php
-                            $fromTzParts = explode('/', $conversion->from_timezone);
-                            $fromCity = str_replace('_', ' ', end($fromTzParts));
-                            $fromTzData = collect($results)->firstWhere('timezone', $conversion->from_timezone) 
-                                ?? collect($results)->first(); // Fallback
-                        @endphp
-                        <div class="relative flex items-center justify-center">
-                            <span class="text-2xl">{{ $fromTzData['flag'] ?? '🌐' }}</span>
-                            <div class="absolute -bottom-1 -right-1 bg-white dark:bg-slate-900 rounded-full p-0.5 shadow-sm border border-slate-100 dark:border-slate-700">
-                                <svg class="w-2.5 h-2.5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <polyline points="12 6 12 12 16 14"></polyline>
-                                </svg>
-                            </div>
-                        </div>
-                        <span class="text-lg font-bold text-slate-600 dark:text-slate-400">{{ $fromCity }}</span>
-                        <span class="text-slate-300 dark:text-slate-700">•</span>
-                        <span class="text-sm font-black text-slate-400 uppercase tracking-widest">{{ $originalTime->format('T') }}</span>
-                    </div>
-                    <p class="text-slate-400 dark:text-slate-500 font-medium">{{ $originalTime->format('l, F j') }}</p>
-                </div>
-            </div>
-        </div>
+    <div class="bg-white dark:bg-slate-900/55 backdrop-blur-2xl rounded-[2.5rem] md:rounded-[4rem]
+                shadow-[0_40px_120px_-25px_rgba(0,0,0,0.18)] dark:shadow-[0_40px_120px_-25px_rgba(0,0,0,0.65)]
+                border border-white/60 dark:border-slate-800/60 transition-all duration-700
+                relative overflow-hidden group/card">
+        <!-- Subtle Glow Effect -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-blue-500/5 dark:bg-blue-400/5 blur-[100px] rounded-full pointer-events-none group-hover/card:bg-blue-500/10 transition-colors duration-700"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-indigo-500/5 dark:bg-indigo-400/5 blur-[100px] rounded-full pointer-events-none group-hover/card:bg-indigo-500/10 transition-colors duration-700"></div>
 
-        <!-- Converted Results List -->
-        <div class="divide-y divide-slate-50 dark:divide-slate-800/50">
-            @foreach($results as $result)
-            <div class="p-10 md:p-12 hover:bg-slate-50/30 dark:hover:bg-slate-800/10 transition-colors">
-                <div class="flex flex-col md:flex-row items-center justify-between gap-8">
-                    <div class="flex items-center gap-6 text-center md:text-left">
-                        <div class="relative flex items-center justify-center">
-                            <span class="text-5xl">{{ $result['flag'] }}</span>
-                            <div class="absolute -bottom-1 -right-1 bg-white dark:bg-slate-900 rounded-full p-1 shadow-md border border-slate-100 dark:border-slate-700">
-                                <svg class="w-4 h-4 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <polyline points="12 6 12 12 16 14"></polyline>
-                                </svg>
-                            </div>
-                        </div>
-                        <div>
-                            <h3 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">{{ $result['city'] }}</h3>
-                            <div class="flex items-center justify-center md:justify-start gap-2 mt-1">
-                                <span class="text-sm font-bold text-slate-400 uppercase tracking-widest">{{ $result['abbr'] }}</span>
-                                <span class="text-slate-300 dark:text-slate-700">•</span>
-                                <span class="text-xs font-bold {{ $result['warning'] ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400' }}">
-                                    {{ $result['warning'] ?? 'Same Day' }}
-                                </span>
-                                <!-- Dynamic Day/Night Icon -->
-                                @php
-                                    $targetHour = (int)$result['time']->format('H');
-                                    $isNight = $targetHour < 6 || $targetHour >= 18;
-                                @endphp
-                                <span class="ml-1">
-                                    @if($isNight)
-                                        <svg class="w-4 h-4 text-indigo-400" fill="currentColor" viewBox="0 0 24 24">
-                                            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
-                                        </svg>
-                                    @else
-                                        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <circle cx="12" cy="12" r="5"></circle>
-                                            <path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M17.66 6.34l1.42-1.42"></path>
-                                        </svg>
-                                    @endif
-                                </span>
-                            </div>
-                        </div>
+        <div class="relative z-10">
+            <!-- Origin Section -->
+            <div class="p-12 md:p-16 bg-white/40 dark:bg-slate-800/20 border-b border-slate-100 dark:border-slate-800/50 backdrop-blur-sm">
+                <div class="text-center space-y-4">
+                    <div class="flex items-center justify-center gap-3 text-slate-400 dark:text-slate-500">
+                        <span class="text-[10px] font-black uppercase tracking-[0.3em]">Original Meeting Time</span>
                     </div>
-
-                    <div class="flex items-center gap-6">
-                        <div class="text-center md:text-right">
-                            <div class="text-4xl font-black text-blue-600 dark:text-blue-400 tracking-tighter">
-                                {{ $result['time']->format('h') }}:{{ $result['time']->format('i') }}<span class="text-blue-400/50 dark:text-blue-600/50 ml-1 text-2xl">{{ $result['time']->format('A') }}</span>
-                            </div>
-                            <p class="text-xs font-bold text-slate-400 mt-1 uppercase tracking-widest">
-                                {{ $result['time']->format('l, F j') }}
-                            </p>
+                    <div class="space-y-2">
+                        <div class="relative inline-block">
+                            <div class="absolute inset-0 bg-blue-500/10 blur-[60px] rounded-full"></div>
+                            <h2 class="relative text-6xl font-black text-slate-900 dark:text-white tracking-tighter">
+                                {{ $originalTime->format('h') }}:{{ $originalTime->format('i') }}<span class="text-slate-300 dark:text-slate-700 ml-1">{{ $originalTime->format('A') }}</span>
+                            </h2>
                         </div>
+                        <div class="flex items-center justify-center gap-3">
+                            @php
+                                $fromTzParts = explode('/', $conversion->from_timezone);
+                                $fromCity = str_replace('_', ' ', end($fromTzParts));
+                                $fromTzData = collect($results)->firstWhere('timezone', $conversion->from_timezone) 
+                                    ?? collect($results)->first(); // Fallback
+                            @endphp
+                            <div class="relative flex items-center justify-center p-2">
+                                <span class="text-3xl">{{ $fromTzData['flag'] ?? '🌐' }}</span>
+                                <div class="absolute bottom-0 right-0 bg-white dark:bg-slate-900 rounded-full p-1 shadow-sm border border-slate-100 dark:border-slate-700">
+                                    <svg class="w-3 h-3 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                            <span class="text-lg font-bold text-slate-600 dark:text-slate-400">{{ $fromCity }}</span>
+                            <span class="text-slate-300 dark:text-slate-700">•</span>
+                            <span class="text-sm font-black text-slate-400 uppercase tracking-[0.2em]">{{ $originalTime->format('T') }}</span>
+                        </div>
+                        <p class="text-slate-400 dark:text-slate-500 font-medium">{{ $originalTime->format('l, F j') }}</p>
                     </div>
                 </div>
             </div>
-            @endforeach
-        </div>
 
-        <!-- Share Link Box -->
-        <div class="p-10 md:p-12 bg-slate-50/50 dark:bg-slate-800/20">
+            <!-- Converted Results List -->
+            <div class="divide-y divide-slate-50 dark:divide-slate-800/50">
+                @foreach($results as $result)
+                <div class="p-10 md:p-12 hover:bg-blue-50/30 dark:hover:bg-blue-900/10 transition-all duration-300">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                        <div class="flex items-center gap-6 text-center md:text-left">
+                            <div class="relative flex items-center justify-center p-4">
+                                <span class="text-5xl drop-shadow-sm">{{ $result['flag'] }}</span>
+                                <div class="absolute bottom-2 right-2 bg-white dark:bg-slate-900 rounded-full p-1.5 shadow-lg border border-slate-100 dark:border-slate-700">
+                                    <svg class="w-4 h-4 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">{{ $result['city'] }}</h3>
+                                <div class="flex items-center justify-center md:justify-start gap-2 mt-1">
+                                    <span class="text-sm font-bold text-slate-400 uppercase tracking-widest">{{ $result['abbr'] }}</span>
+                                    <span class="text-slate-300 dark:text-slate-700">•</span>
+                                    <span class="text-xs font-bold {{ $result['warning'] ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400' }}">
+                                        {{ $result['warning'] ?? 'Same Day' }}
+                                    </span>
+                                    <!-- Dynamic Day/Night Icon -->
+                                    @php
+                                        $targetHour = (int)$result['time']->format('H');
+                                        $isNight = $targetHour < 6 || $targetHour >= 18;
+                                    @endphp
+                                    <span class="ml-1">
+                                        @if($isNight)
+                                            <svg class="w-4 h-4 text-indigo-400" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                                            </svg>
+                                        @else
+                                            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                <circle cx="12" cy="12" r="5"></circle>
+                                                <path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M17.66 6.34l1.42-1.42"></path>
+                                            </svg>
+                                        @endif
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-6">
+                            <div class="text-center md:text-right">
+                                <div class="text-4xl font-black text-blue-600 dark:text-blue-400 tracking-tighter">
+                                    {{ $result['time']->format('h') }}:{{ $result['time']->format('i') }}<span class="text-blue-400/50 dark:text-blue-600/50 ml-1 text-2xl">{{ $result['time']->format('A') }}</span>
+                                </div>
+                                <p class="text-xs font-bold text-slate-400 mt-1 uppercase tracking-widest">
+                                    {{ $result['time']->format('l, F j') }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+
+            <!-- Share Link Box -->
+            <div class="p-10 md:p-12 bg-white/40 dark:bg-slate-800/20 backdrop-blur-sm">
             <div class="max-w-2xl mx-auto space-y-8">
                 <div class="space-y-3">
                     <label class="text-[10px] font-black text-slate-400 dark:text-slate-600 uppercase tracking-[0.2em] ml-1">Shareable Link</label>
@@ -107,7 +118,7 @@
                         <input type="text" readonly value="{{ url()->current() }}" id="share-url"
                                class="flex-grow px-6 py-5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-[1.5rem] text-slate-600 dark:text-slate-400 font-bold outline-none shadow-sm focus:border-blue-500 transition-colors">
                         <button onclick="copyShareLink()" id="copy-btn"
-                                class="px-10 py-5 bg-blue-600 dark:bg-blue-500 text-white rounded-[1.5rem] font-black hover:bg-blue-700 dark:hover:bg-blue-400 transition-all shadow-xl shadow-blue-500/20 whitespace-nowrap active:scale-95">
+                                class="px-10 py-5 bg-blue-600 dark:bg-blue-500 text-white rounded-[1.5rem] font-black hover:bg-blue-700 dark:hover:bg-blue-400 transition-all shadow-xl shadow-blue-500/20 whitespace-nowrap active:scale-95 active:translate-y-[1px]">
                             Copy Link
                         </button>
                     </div>
@@ -130,20 +141,75 @@
     </div>
 
     <!-- Smart Touches Grid -->
-    <div class="mt-8 flex justify-center">
+    <div class="mt-12 flex flex-col items-center gap-8">
         <!-- Google Calendar -->
         <a href="{{ $googleCalendarUrl }}" target="_blank"
-           class="w-full md:w-auto min-w-[300px] bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-8 rounded-[2rem] text-center space-y-3 hover:border-blue-100 dark:hover:border-blue-900 transition-all shadow-sm group">
+           class="w-full md:w-auto min-w-[300px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 rounded-[2rem] text-center space-y-3 hover:border-blue-200 dark:hover:border-blue-900 transition-all shadow-md hover:shadow-xl hover:-translate-y-1 active:translate-y-[1px] active:scale-[0.98] group">
             <div class="flex justify-center">
                 <svg class="w-10 h-10 text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                 </svg>
             </div>
             <div class="space-y-1">
-                <h4 class="text-[10px] font-black text-slate-400 dark:text-slate-600 uppercase tracking-widest">Add To</h4>
+                <h4 class="text-[10px] font-black text-slate-500 dark:text-slate-600 uppercase tracking-[0.2em]">Add To</h4>
                 <p class="text-sm font-black text-slate-900 dark:text-white">Google Calendar</p>
             </div>
         </a>
+
+        <!-- Feedback Section -->
+        <div x-data="{ 
+                feedbackSent: false, 
+                confirming: false,
+                dismissed: localStorage.getItem('feedback_dismissed') === 'true'
+             }" 
+             x-show="!dismissed"
+             x-transition
+             class="w-full max-w-md text-center space-y-6">
+            <div x-show="!feedbackSent && !confirming" x-transition>
+                <h3 class="text-slate-900 dark:text-white font-black text-lg tracking-tight mb-6 uppercase tracking-widest">Was this tool helpful?</h3>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button @click="feedbackSent = true; setTimeout(() => { dismissed = true; localStorage.setItem('feedback_dismissed', 'true') }, 4000)" class="flex-1 px-8 py-5 bg-white dark:bg-slate-900/40 hover:bg-blue-50 dark:hover:bg-blue-900/20 border border-slate-200 dark:border-slate-800 rounded-[2rem] font-black text-slate-700 dark:text-slate-300 transition-all active:scale-95 active:translate-y-[1px] flex items-center justify-center gap-2 group shadow-sm hover:shadow-md">
+                        <span>Yes, definitely!</span>
+                        <span class="group-hover:scale-125 transition-transform">👍</span>
+                    </button>
+                    <button @click="confirming = true" class="flex-1 px-8 py-5 bg-white dark:bg-slate-900/40 hover:bg-rose-50 dark:hover:bg-rose-900/20 border border-slate-200 dark:border-slate-800 rounded-[2rem] font-black text-slate-700 dark:text-slate-300 transition-all active:scale-95 active:translate-y-[1px] flex items-center justify-center gap-2 group shadow-sm hover:shadow-md">
+                        <span>Could be better</span>
+                        <span class="group-hover:rotate-12 transition-transform">😟</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Confirmation View -->
+            <div x-show="confirming" x-transition class="space-y-6">
+                <div class="flex flex-col items-center">
+                    <div class="w-14 h-14 bg-rose-100 dark:bg-rose-900/30 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-7 h-7 text-rose-600 dark:text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-slate-900 dark:text-white font-black text-lg tracking-tight">Help us improve</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-2 font-medium">We're sorry to hear that! Would you like to tell us what went wrong on our report page?</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button @click="confirming = false; dismissed = true; localStorage.setItem('feedback_dismissed', 'true')" class="flex-1 py-4 px-6 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-black rounded-2xl text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition-all active:scale-95">Maybe Later</button>
+                    <button @click="window.location.href='{{ route('report.show') }}'" class="flex-[2] py-4 px-6 bg-blue-600 text-white font-black rounded-2xl text-sm hover:bg-blue-700 shadow-lg shadow-blue-500/20 transition-all active:scale-95 flex items-center justify-center gap-2">
+                        <span>Yes, Take Me There</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Success Message -->
+            <div x-show="feedbackSent" x-transition class="py-4">
+                <div class="w-16 h-16 bg-emerald-50 dark:bg-emerald-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h3 class="text-slate-900 dark:text-white font-black text-lg tracking-tight">Thanks for the feedback!</h3>
+                <p class="text-sm text-slate-400 dark:text-slate-500 mt-2 font-medium">Your input helps us make this tool better for everyone.</p>
+            </div>
+        </div>
     </div>
 
     <!-- AdSense Placeholder (Visible in code only as requested) -->
